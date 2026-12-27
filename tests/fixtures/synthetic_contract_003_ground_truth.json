@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "SYN-C-003",
+  "kind": "synthetic_contract",
+  "synthetic": true,
+  "language": "zh为主，含英文行",
+  "generator": "scripts/make_synthetic_samples.py",
+  "font": {
+    "name": "synth-cjk",
+    "file": "C:\\Windows\\Fonts\\simfang.ttf"
+  },
+  "scan_render_dpi": 170,
+  "files": {
+    "native": "synthetic_contract_003_native.pdf",
+    "scanned": "synthetic_contract_003_scanned.pdf"
+  },
+  "page_count": 1,
+  "pages": [
+    {
+      "index": 0,
+      "full_text": "房屋租赁合同（SYN-C-003）\n脚本合成的虚构合同（版式 C，单页），仅供 OCR 准确率测试。\n第一条 租赁双方\n出租方（甲方）：林晚晴\n承租方（乙方）：顾青山\n第二条 房屋情况\n房屋位于星州市云栖区望山路88号3单元502室。\n建筑面积七十六平方米，用途为居住。\n第三条 租金与押金\n月租金为人民币叁仟元整（￥3,000.00），押金为两个月租金。\n乙方应于每月五日前支付当月租金。\n第四条 租赁期限\n自2026年5月1日起至2027年4月30日止。\nSynthetic lease contract, layout C, for OCR testing.\n甲方（签字）：林晚晴    乙方（签字）：顾青山"
+    }
+  ],
+  "expected_fields": {
+    "lessor": "林晚晴",
+    "lessee": "顾青山",
+    "premises": "星州市云栖区望山路88号3单元502室",
+    "monthly_rent_text": "人民币叁仟元整（￥3,000.00）",
+    "monthly_rent_numeric": 3000.0,
+    "deposit": "两个月租金",
+    "payment_day": "每月五日前",
+    "lease_period": "2026年5月1日至2027年4月30日"
+  },
+  "qa_samples": [
+    {
+      "question": "月租金是多少？",
+      "expected_answer_summary": "人民币叁仟元整（￥3,000.00）",
+      "evidence_quote": "月租金为人民币叁仟元整（￥3,000.00），押金为两个月租金。",
+      "evidence_page": 0
+    },
+    {
+      "question": "租金什么时候支付？",
+      "expected_answer_summary": "每月五日前支付当月租金",
+      "evidence_quote": "乙方应于每月五日前支付当月租金。",
+      "evidence_page": 0
+    },
+    {
+      "question": "押金是多少？",
+      "expected_answer_summary": "两个月租金",
+      "evidence_quote": "月租金为人民币叁仟元整（￥3,000.00），押金为两个月租金。",
+      "evidence_page": 0
+    }
+  ],
+  "notes": "版式 C（仿宋、10pt、170 DPI、单页），阶段 2 OCR 准确率测试新增样本。"
+}

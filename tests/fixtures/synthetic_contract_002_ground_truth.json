@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "SYN-C-002",
+  "kind": "synthetic_contract",
+  "synthetic": true,
+  "language": "zh为主，含英文行",
+  "generator": "scripts/make_synthetic_samples.py",
+  "font": {
+    "name": "synth-cjk",
+    "file": "C:\\Windows\\Fonts\\simkai.ttf"
+  },
+  "scan_render_dpi": 160,
+  "files": {
+    "native": "synthetic_contract_002_native.pdf",
+    "scanned": "synthetic_contract_002_scanned.pdf"
+  },
+  "page_count": 2,
+  "pages": [
+    {
+      "index": 0,
+      "full_text": "设备维护服务合同（SYN-C-002）\n本文件为脚本合成的虚构合同（版式 B），仅供 OCR 准确率测试。\nLayout B: KaiTi glyphs, generated for OCR accuracy testing.\n第一条 合同双方\n甲方（委托方）：华云精密制造有限公司\n乙方（受托方）：澄川技术服务有限公司\n第二条 服务费用\n本合同服务费用总额为人民币伍万元整（￥50,000.00）。\n上述费用包含全部人工、差旅与耗材成本。\n第三条 履行期限\n服务期限自2026年3月15日起至2027年3月14日止。"
+    },
+    {
+      "index": 1,
+      "full_text": "第四条 付款方式\n4.1 服务费按季度结算，每季度首月十日内支付上季度的25%。\n4.2 逾期付款的，每逾期一日按未付金额的万分之五支付违约金。\n第五条 违约责任\n任何一方违约致使合同目的不能实现的，应赔偿对方直接损失。\n第六条 争议解决\n协商不成的，任何一方均可向合同签订地人民法院提起诉讼。\nSynthetic layout B sample with mixed Chinese and English text.\n甲方（盖章）：华云精密制造有限公司\n乙方（盖章）：澄川技术服务有限公司"
+    }
+  ],
+  "expected_fields": {
+    "party_a": "华云精密制造有限公司",
+    "party_b": "澄川技术服务有限公司",
+    "total_amount_text": "人民币伍万元整（￥50,000.00）",
+    "total_amount_numeric": 50000.0,
+    "performance_period": "2026年3月15日至2027年3月14日",
+    "payment": {
+      "cycle": "季度结算",
+      "ratio": "25%",
+      "trigger": "每季度首月十日内支付上季度的25%"
+    },
+    "penalty": "每逾期一日按未付金额的万分之五支付违约金"
+  },
+  "qa_samples": [
+    {
+      "question": "服务费如何结算？",
+      "expected_answer_summary": "按季度结算，每季度首月十日内支付上季度的25%",
+      "evidence_quote": "4.1 服务费按季度结算，每季度首月十日内支付上季度的25%。",
+      "evidence_page": 1
+    },
+    {
+      "question": "合同双方是谁？",
+      "expected_answer_summary": "甲方华云精密制造有限公司，乙方澄川技术服务有限公司",
+      "evidence_quote": "甲方（委托方）：华云精密制造有限公司",
+      "evidence_page": 0
+    },
+    {
+      "question": "逾期付款有什么后果？",
+      "expected_answer_summary": "每逾期一日按未付金额的万分之五支付违约金",
+      "evidence_quote": "4.2 逾期付款的，每逾期一日按未付金额的万分之五支付违约金。",
+      "evidence_page": 1
+    }
+  ],
+  "notes": "版式 B（楷体、12pt、160 DPI），阶段 2 OCR 准确率测试新增样本。"
+}

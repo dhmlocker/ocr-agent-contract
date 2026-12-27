@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4b5664"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#ffffff; stroke:#94a3b8; rx:6; }
+    .title { font-size:14px; font-weight:700; fill:#1e293b; }
+    .sub { font-size:11.5px; fill:#475569; }
+    .lane { fill:#f8fafc; stroke:#cbd5e1; }
+    .lane-title { font-size:13px; font-weight:700; fill:#334155; }
+    .flow { stroke:#4b5664; stroke-width:1.6; fill:none; marker-end:url(#arrow); }
+    .flow-dash { stroke:#94a3b8; stroke-width:1.4; fill:none; stroke-dasharray:5 3; marker-end:url(#arrow); }
+  </style>
+
+  <rect x="0" y="0" width="1180" height="760" fill="#f1f5f9"/>
+  <text x="590" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">OCR Agent V1.0 系统架构与数据流</text>
+
+  <!-- 桌面进程 -->
+  <rect class="lane" x="24" y="44" width="1132" height="212" rx="8"/>
+  <text class="lane-title" x="40" y="68">GUI 进程 — PySide6 统一工作台（ocr_agent.gui）</text>
+  <rect class="box" x="44" y="80" width="240" height="70" rx="6"/>
+  <text class="title" x="56" y="100">工具条 / 左侧导航</text>
+  <text class="sub" x="56" y="118">导入 · 取消 · 文档/任务列表</text>
+  <text class="sub" x="56" y="134">模型设置（⚙）</text>
+
+  <rect class="box" x="310" y="80" width="250" height="70" rx="6"/>
+  <text class="title" x="322" y="100">中央 PDF 阅读区</text>
+  <text class="sub" x="322" y="118">PyMuPDF/pypdfium2 渲染</text>
+  <text class="sub" x="322" y="134">页码/缩放/块级高亮（已核实坐标）</text>
+
+  <rect class="box" x="586" y="80" width="270" height="70" rx="6"/>
+  <text class="title" x="598" y="100">右侧三视图</text>
+  <text class="sub" x="598" y="118">合同概览 · 智能问答 · 识别文本</text>
+  <text class="sub" x="598" y="134">条目/整行点击 → PDF 定位（不切页）</text>
+
+  <rect class="box" x="882" y="80" width="250" height="70" rx="6"/>
+  <text class="title" x="894" y="100">模型配置中心（T7-03）</text>
+  <text class="sub" x="894" y="118">本机/远程 Ollama · 云端接口</text>
+  <text class="sub" x="894" y="134">连接测试 · tools 能力探测 · Key→凭据管理器</text>
+
+  <rect class="box" x="44" y="168" width="1088" height="66" rx="6"/>
+  <text class="title" x="56" y="192">ProcessManager（QProcess）</text>
+  <text class="sub" x="56" y="210">开发：python -m ocr_agent.api / worker　｜　打包：同一 exe --serve-api / --run-worker</text>
+  <text class="sub" x="56" y="226">注入随机端口+令牌 → 子进程环境；父进程看门狗防孤儿；关闭即回收</text>
+  <line class="flow" x1="164" y1="150" x2="164" y2="168"/>
+  <line class="flow" x1="435" y1="150" x2="435" y2="168"/>
+  <line class="flow" x1="721" y1="150" x2="721" y2="168"/>
+
+  <!-- API 进程 -->
+  <rect class="lane" x="24" y="286" width="540" height="200" rx="8"/>
+  <text class="lane-title" x="40" y="310">API 进程 — FastAPI（仅本机监听 · 随机令牌）</text>
+  <rect class="box" x="44" y="322" width="160" height="58" rx="6"/>
+  <text class="title" x="54" y="342">任务接口</text>
+  <text class="sub" x="54" y="358">提交/查询/取消</text>
+  <text class="sub" x="54" y="372">LLM 授权闸门 422</text>
+  <rect class="box" x="216" y="322" width="160" height="58" rx="6"/>
+  <text class="title" x="226" y="342">文档/结果/检索</text>
+  <text class="sub" x="226" y="358">上传 · findings</text>
+  <text class="sub" x="226" y="372">FTS5 全文检索</text>
+  <rect class="box" x="388" y="322" width="156" height="58" rx="6"/>
+  <text class="title" x="398" y="342">SQLite（WAL）</text>
+  <text class="sub" x="398" y="358">documents/parse_runs</text>
+  <text class="sub" x="398" y="372">tasks/findings/evidence</text>
+
+  <!-- Worker 进程 -->
+  <rect class="lane" x="596" y="286" width="560" height="200" rx="8"/>
+  <text class="lane-title" x="612" y="310">Worker 进程（单线程队列 · 取消贯穿 · 看门狗）</text>
+  <rect class="box" x="616" y="322" width="160" height="58" rx="6"/>
+  <text class="title" x="626" y="342">解析任务</text>
+  <text class="sub" x="626" y="358">PyMuPDF 原生/扫描分类</text>
+  <text class="sub" x="626" y="372">OCR：本地 Paddle 外部脚本 / 云端(逐次授权)</text>
+  <rect class="box" x="788" y="322" width="160" height="58" rx="6"/>
+  <text class="title" x="798" y="342">分析任务</text>
+  <text class="sub" x="798" y="358">ClauseIndex 候选召回</text>
+  <text class="sub" x="798" y="372">规则 + 授权 LLM 抽取 → 校验</text>
+  <rect class="box" x="960" y="322" width="176" height="58" rx="6"/>
+  <text class="title" x="970" y="342">Agent 任务（LangGraph）</text>
+  <text class="sub" x="970" y="358">decide ⇄ execute 工具循环</text>
+  <text class="sub" x="970" y="372">预算/熔断/取消/needs_human</text>
+
+  <!-- 本地存储 -->
+  <rect class="lane" x="24" y="514" width="540" height="120" rx="8"/>
+  <text class="lane-title" x="40" y="538">本地存储（%LOCALAPPDATA%/ocr-agent-contract，与程序目录分离）</text>
+  <rect class="box" x="44" y="550" width="150" height="58" rx="6"/>
+  <text class="title" x="54" y="570">ocr.db (SQLite)</text>
+  <text class="sub" x="54" y="586">任务/结论/证据/FTS5</text>
+  <rect class="box" x="206" y="550" width="150" height="58" rx="6"/>
+  <text class="title" x="216" y="570">parse_runs/</text>
+  <text class="sub" x="216" y="586">Document IR + raw</text>
+  <text class="sub" x="216" y="602">逐页自检 · 坐标核实</text>
+  <rect class="box" x="368" y="550" width="176" height="58" rx="6"/>
+  <text class="title" x="378" y="570">config/models.json</text>
+  <text class="sub" x="378" y="586">模型配置（Key→凭据管理器）</text>
+  <text class="sub" x="378" y="602">logs/ 日志（无密钥）</text>
+
+  <!-- 外部模型 -->
+  <rect class="lane" x="596" y="514" width="560" height="120" rx="8"/>
+  <text class="lane-title" x="612" y="538">模型来源（经模型配置中心，逐次授权外发）</text>
+  <rect class="box" x="616" y="550" width="160" height="58" rx="6"/>
+  <text class="title" x="626" y="570">本机 Ollama</text>
+  <text class="sub" x="626" y="586">127.0.0.1:11434</text>
+  <text class="sub" x="626" y="602">/api/tags 发现 · /api/show 能力</text>
+  <rect class="box" x="788" y="550" width="160" height="58" rx="6"/>
+  <text class="title" x="798" y="570">远程 Ollama</text>
+  <text class="sub" x="798" y="586">用户有权限的服务器</text>
+  <text class="sub" x="798" y="602">OpenAI 兼容 /v1</text>
+  <rect class="box" x="960" y="550" width="176" height="58" rx="6"/>
+  <text class="title" x="970" y="570">云端兼容接口</text>
+  <text class="sub" x="970" y="586">Spark / SiliconFlow 等</text>
+  <text class="sub" x="970" y="602">API Key→凭据管理器</text>
+
+  <!-- 数据流箭头 -->
+  <line class="flow" x1="304" y1="380" x2="596" y2="352"/>
+  <text class="sub" x="360" y="378">领取任务（claim）</text>
+  <line class="flow" x1="960" y1="382" x2="960" y2="514"/>
+  <text class="sub" x="968" y="450">模型调用（流式+看门狗+授权）</text>
+  <line class="flow-dash" x1="120" y1="514" x2="120" y2="386"/>
+  <text class="sub" x="128" y="470">读写（API 会话）</text>
+  <line class="flow" x1="398" y1="514" x2="470" y2="386"/>
+  <text class="sub" x="404" y="470">结果落库</text>
+  <line class="flow-dash" x1="616" y1="322" x2="452" y2="254"/>
+  <text class="sub" x="452" y="246">进度/事件（轮询同步，取消以 DB 为准）</text>
+
+  <text class="sub" x="24" y="700">证据链：结论 ↔ evidence_records（document_id/parse_run_id/节点/页码/引文逐字核验）→ GUI 点击 → PDF 块级高亮（仅已核实坐标）</text>
+  <text class="sub" x="24" y="722">安全边界：API 仅本机监听+随机令牌；LLM 外发双闸授权；API Key 不落明文；OCR 云端上传逐次授权；进程退出看门狗防孤儿</text>
+</svg>

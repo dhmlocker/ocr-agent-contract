@@ -1,0 +1,51 @@
+{
+ "engine": "deepseek-ocr-cloud",
+ "provider": "DeepSeek-OCR（由硅基流动提供）",
+ "endpoint": "https://api.siliconflow.cn/v1/chat/completions",
+ "model": "deepseek-ai/DeepSeek-OCR",
+ "pages": [
+  {
+   "page_index": 0,
+   "status": "ok",
+   "content": "<|ref|>sub_title<|/ref|><|det|>[[31, 8, 108, 28]]<|/det|>\n## 背景资料 \n\n<|ref|>text<|/ref|><|det|>[[31, 51, 972, 93]]<|/det|>\n2022年10月19日，香港联合交易所有限公司（“联交所”）刊发咨询文件（“咨询文件”），就特专科技公司在联交所主板（“主板”）上市的建议咨询市场意见。就咨询文件提交意见的截止日期为2022年12月18日。 \n\n<|ref|>text<|/ref|><|det|>[[31, 114, 970, 156]]<|/det|>\n尽管香港资本市场在2018年上市改革后更为多元化，香港特别行政区在特专科技公司的上市方面仍落后于美国和中国内地。这是因为特专科技公司在符合香港主板上市财务资格要求时往往遇到困难。 \n\n<|ref|>text<|/ref|><|det|>[[31, 177, 980, 246]]<|/det|>\n很多这类特专科技公司仍主要从事将产品及/或服务商业化的研发（即“未商业化公司”）。即使是在产品及/或服务方面已实现「有意义的商业化」的公司（即“已商业化公司”），他们鉴于业务性质仍难以符合联交所主板对盈利、收益或现金流的要求，尽管当中部分公司的市值可能远高于香港上市的最低门槛。 \n\n<|ref|>text<|/ref|><|det|>[[31, 267, 964, 333]]<|/det|>\n虽然受到高增长潜力的吸引，香港投资者对特专科技公司的上市兴趣浓厚，但此类公司的上市仍面对一些监管问题：(a)估值难有共识；(b)缺乏主管当局制度（即拥有相关知识或经验的独立外部机构)；(c)产品或服务的可行性；(d)未能成功商业化；及(e)依靠外来资金维持营运。 \n\n<|ref|>text<|/ref|><|det|>[[31, 352, 840, 370]]<|/det|>\n为便于特专科技公司在主板上市，联交所在咨询文件中提出建议解决上述问题。以下是主要建议摘要。 \n\n<|ref|>sub_title<|/ref|><|det|>[[41, 391, 228, 408]]<|/det|>\n### 「特专科技」-定义广泛 \n\n<|ref|>text<|/ref|><|det|>[[31, 434, 930, 453]]<|/det|>\n由于技术不断进化，「特专科技」的定义难以详尽无遗地一直走在前沿，并且准确识别增长潜力强大的公司类型。 \n\n<|ref|>text<|/ref|><|det|>[[31, 471, 976, 513]]<|/det|>\n因此，联交所建议在《上市规则》⁴就「特专科技」作出广泛的定义，再就符合定义的可接纳行业及领域发出指引信。这样，联交所将可灵活地在特专科技机制中加入新兴行业及最新技术发展趋势，按需要不时更新特专科技行业范围。 \n\n<|ref|>text<|/ref|><|det|>[[31, 532, 966, 574]]<|/det|>\n在咨询文件中，联交所根据科创板的合资格行业⁵建议五大「特专科技行业」。此五大特专科技行业及可接纳领域的名单如下： \n\n<|ref|>table<|/ref|><|det|>[[33, 589, 958, 910]]<|/det|>\n<table><tr><td>特专科技行业</td><td>特专科技行业可接纳领域</td></tr><tr><td>(a) 新一代信息技术</td><td>- 云端服务<br/>- 机器人及自动化<br/>- 半导体<br/>- 电动及自动驾驶汽车<br/>- 量子计算<br/>- 先进运输技术</td></tr><tr><td>(b) 先进硬件</td><td>人工智能<br/>无人机科技<br/>先进制造业<br/>先进通信技术<br/>元宇宙技术</td></tr><tr><td>(c) 先进材料</td><td>纳米材料<br/>合成生物材料<br/>智能玻璃</td></tr><tr><td rowspan=\"2\">(d) 新能源及节能环保</td><td>新绿色技术<br/>新储能及传输技术</td></tr><tr><td>新农业技术</td></tr><tr><td>(e) 新食品及农业技术</td><td>- 新食品科技<br/>- 新农业技术</td></tr></table>\n\n<|ref|>text<|/ref|><|det|>[[31, 932, 956, 973]]<|/det|>\n然而，以受规管产品（定义见《上市规则》第18A章）作为上市申请基础的生物科技公司必须根据《上市规则》第18A章机制而非本文件建议的机制递交申请。",
+   "det_blocks": [
+    "[[31, 8, 108, 28]]",
+    "[[31, 51, 972, 93]]",
+    "[[31, 114, 970, 156]]",
+    "[[31, 177, 980, 246]]",
+    "[[31, 267, 964, 333]]",
+    "[[31, 352, 840, 370]]",
+    "[[41, 391, 228, 408]]",
+    "[[31, 434, 930, 453]]",
+    "[[31, 471, 976, 513]]",
+    "[[31, 532, 966, 574]]",
+    "[[33, 589, 958, 910]]",
+    "[[31, 932, 956, 973]]"
+   ],
+   "usage": {
+    "prompt_tokens": 912,
+    "completion_tokens": 890,
+    "total_tokens": 1802
+   },
+   "request_id": "01a1b58886acf63f63b7d4e9842c9315",
+   "model": "deepseek-ai/DeepSeek-OCR",
+   "elapsed_seconds": 4.028
+  },
+  {
+   "page_index": 1,
+   "status": "ok",
+   "content": "<|ref|>sub_title<|/ref|><|det|>[[21, 19, 912, 64]]<|/det|>\n## How has Sber managed to maintain its leading position in terms of both value and brand strength for so many years?  \n\nOver a year ago, we rebranded as Sber. We are constantly improving and developing. Sber is not only the largest bank in Russia and in Central and Eastern Europe today, but we are also the top technology company in Russia and a leader behind the digitalisation of the national economy. While relying on an impressive consumer base of 104 million, Sber is aiming to diversify further into a new demographic of Gen Z users with a new digital services offering. The number of SberBank Online users exceeded 73 million in December 2021.  \n\nSber's ecosystem provides customers with an immense range of digital services for various tasks and in various areas. Clients come to us to open an account, buy shares, insure property, watch movies, listen to music, call a taxi, consult a doctor online, and much, much more. They expect us to provide products driven by the latest trends. It is important to them that the company's products are modern and, at the same time, organic and convenient. This is precisely the kind of services Sber offers. A seamless customer journey and high- quality services – all these elements undoubtedly contribute to our excellent reputation and brand awareness among clients.  \n\n## Could you tell us more about your achievements in 2021?  \n\nIn today's world, clients need to be able to benefit from several services in one place, in as little time as possible. The quality of the services needs to be excellent. We work relentlessly to create services that are relevant and try to anticipate our clients' needs so they keep coming back to us, knowing that we can resolve their problems. Through investments in logistics operations, Sber subscriptions, the SberSpasibo loyalty program, Sber financial services, voice assistants, seamless authentication using Sber ID, we are creating a unique experience where clients can use services from different companies in one ecosystem.  \n\nWe strive to put Sber's digital competencies at the service of people and society through the implementation and adoption of high- tech health services. Let me start with SberHealth. The company is showing dynamic growth and has over 14 million clients. Approximately 1.5 million telehealth consultation and doctor's appointment services were provided, and clients made over 11 million promptly delivered orders for medication through the SBEREAPTEKA service in 2021. The top 3 AI- assisted clinical decision support system has helped doctors in Moscow clinics make over 2 million diagnoses. Overall, we have combined over 50 AI- powered medical models to help medical personnel make diagnoses and decisions on a single platform.  \n\nWe have also seen great progress in food tech. In 2021, SberMarket took the lead in the food delivery market, overtaking X5 Retail Group and Vkusvili, with turnover amounting to RUB 14.5 bn, three times higher than in 2020. For the first time in December, Delivery Club carried out over 10 million transactions, including grocery delivery, pickup, and cashless tips left for wait staff. In a single month, users made 9.8 million orders from restaurants and stores, 60% more than the previous year.  \n\nI think that this data is evidence enough of the progressive development of our ecosystem services. Another indicator of service relevance is the fact that over 4.25 million clients have subscribed to SberPrime, which provides discounts on our products.",
+   "det_blocks": [
+    "[[21, 19, 912, 64]]"
+   ],
+   "usage": {
+    "prompt_tokens": 912,
+    "completion_tokens": 734,
+    "total_tokens": 1646
+   },
+   "request_id": "01a1b5889429808ae240d6cb007b81ee",
+   "model": "deepseek-ai/DeepSeek-OCR",
+   "elapsed_seconds": 2.305
+  }
+ ]
+}

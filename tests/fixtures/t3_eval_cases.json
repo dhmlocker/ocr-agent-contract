@@ -1,0 +1,133 @@
+{
+ "_note": "任务包3 合成评测案例（全部虚构内容，可提交仓库）。真实合同案例放在 outputs/t3_eval/cases_real.json（私有，不入库）。",
+ "cases": [
+  {
+   "id": "syn-cross-party-a",
+   "fixture": "t2_crosspage_analysis.pdf",
+   "expect": "value",
+   "value": "星河测试科技有限公司",
+   "category": "basic",
+   "family": "party"
+  },
+  {
+   "id": "syn-cross-party-b",
+   "fixture": "t2_crosspage_analysis.pdf",
+   "expect": "value",
+   "value": "明澈测试服务有限公司",
+   "category": "basic",
+   "family": "party"
+  },
+  {
+   "id": "syn-cross-amount",
+   "fixture": "t2_crosspage_analysis.pdf",
+   "expect": "value",
+   "value": "200,000.00",
+   "category": "basic",
+   "family": "amount"
+  },
+  {
+   "id": "syn-cross-period",
+   "fixture": "t2_crosspage_analysis.pdf",
+   "expect": "value",
+   "match": "期限",
+   "value": "2026年3月1日至2026年8月31日",
+   "category": "basic"
+  },
+  {
+   "id": "syn-cross-sign-date",
+   "fixture": "t2_crosspage_analysis.pdf",
+   "expect": "value",
+   "match": "日期",
+   "value": "2026年2月10日",
+   "category": "basic"
+  },
+  {
+   "id": "syn-cross-payment-ratio",
+   "fixture": "t2_crosspage_analysis.pdf",
+   "expect": "value",
+   "match": "payment",
+   "value": "30%",
+   "category": "payment"
+  },
+  {
+   "id": "syn-cons-party-a",
+   "fixture": "t3_construction_contract.pdf",
+   "expect": "value",
+   "value": "滨海新区建设投资有限公司",
+   "category": "basic",
+   "family": "party"
+  },
+  {
+   "id": "syn-cons-party-b",
+   "fixture": "t3_construction_contract.pdf",
+   "expect": "value",
+   "value": "恒泰建筑工程有限公司",
+   "category": "basic",
+   "family": "party"
+  },
+  {
+   "id": "syn-cons-amount",
+   "fixture": "t3_construction_contract.pdf",
+   "expect": "value",
+   "value": "2,000,000.00",
+   "category": "basic",
+   "family": "amount"
+  },
+  {
+   "id": "syn-cons-duration",
+   "fixture": "t3_construction_contract.pdf",
+   "expect": "value",
+   "match": "工期",
+   "value": "180天",
+   "category": "basic"
+  },
+  {
+   "id": "syn-cons-prepay",
+   "fixture": "t3_construction_contract.pdf",
+   "expect": "value",
+   "match": "预付款",
+   "value": "20%",
+   "category": "payment"
+  },
+  {
+   "id": "syn-cons-retention",
+   "fixture": "t3_construction_contract.pdf",
+   "expect": "value",
+   "match": "保证金",
+   "value": "3%",
+   "category": "payment"
+  },
+  {
+   "id": "syn-buy-party-buyer",
+   "fixture": "t3_purchase_contract.pdf",
+   "expect": "value",
+   "value": "滨海市人民医院",
+   "category": "basic",
+   "family": "party"
+  },
+  {
+   "id": "syn-buy-party-seller",
+   "fixture": "t3_purchase_contract.pdf",
+   "expect": "value",
+   "value": "恒信医疗设备有限公司",
+   "category": "basic",
+   "family": "party"
+  },
+  {
+   "id": "syn-buy-amount",
+   "fixture": "t3_purchase_contract.pdf",
+   "expect": "value",
+   "value": "300,000.00",
+   "category": "basic",
+   "family": "amount"
+  },
+  {
+   "id": "syn-buy-delivery",
+   "fixture": "t3_purchase_contract.pdf",
+   "expect": "value",
+   "match": "交货",
+   "value": "30 日",
+   "category": "basic"
+  }
+ ]
+}

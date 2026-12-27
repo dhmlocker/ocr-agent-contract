@@ -1,0 +1,60 @@
+# Python / uv / pytest
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+uv-cache/
+
+# 环境与凭据（绝不入库）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets*
+credentials*
+
+# 用户提供的真实合同数据集（绝不入库、绝不上传）
+合同数据集/
+
+# 真实合同演示样例（含真实机构/企业信息，仅内部演示，绝不入库）
+demo/真实合同样例/
+
+# 含真实合同主体名称/解析结果或本机个人路径的历史验收材料（仅本地保留）
+docs/任务包2-用户操作验收说明.md
+docs/任务包2-验收问题定向修复记录.md
+docs/任务包3-用户操作验收说明.md
+docs/verification-stage3/*.png
+
+# 内部迁移/阶段汇报草稿（未确认可对外提供，不入库）
+project-migration/
+
+# 用户提供的启动资料与设计方案（保持原样，不入本仓库）
+项目启动完整资料/
+项目启动完整资料.zip
+设计方案.md
+
+# 真实合同匿名映射等私有工作文件
+private/
+
+# 运行产物与临时输出
+outputs/
+out/
+data/
+dist/
+build/
+*.log
+
+# 编辑器 / 系统 / 本地快捷方式
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+*.lnk
+
+# 打包验证产物（运行时生成，不入库）
+packaging/verify_data/
+packaging/build/
+packaging/dist/

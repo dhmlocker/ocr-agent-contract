@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OCR Agent - 合同智能处理系统（PySide6 桌面风格原型）</title>
+<style>
+:root { --side:222px; --details:176px; --bg:#f1f2f4; --surface:#fff; --panel:#fafafa; --line:#d3d7de; --line2:#e5e8ec; --txt:#222b36; --sub:#617184; --blue:#216db5; --sel:#e8f2ff; --warn:#fff4cb; }
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{font:13px/1.5 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #4e9ee8;outline-offset:1px}
+.app{height:100vh;min-height:560px;display:flex;flex-direction:column;overflow:hidden}.titlebar{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;background:#f8f8f8;border-bottom:1px solid #e3e5e8;padding:0 0 0 12px;user-select:none}.titlebrand{display:flex;align-items:center;gap:8px;font-size:12px;color:#283646}.logo{height:20px;width:20px;border-radius:3px;background:#236daa;color:white;font-weight:800;display:grid;place-items:center;font-size:10px}.windowbuttons{height:100%;display:flex;align-items:center}.windowbuttons span{display:grid;place-items:center;width:46px;height:100%;font:15px/1 "Segoe UI",sans-serif;color:#4b5664}
+.toolbar{height:48px;flex:0 0 48px;display:flex;align-items:center;gap:8px;background:#fff;padding:0 14px;border-bottom:1px solid var(--line);white-space:nowrap}.toolbar .divider{height:25px;width:1px;background:var(--line);margin:0 4px}.toolbtn,.smallbtn,.actionbtn{background:linear-gradient(#fff,#f8f9fa);border:1px solid #c7ccd4;border-radius:4px;padding:6px 11px;min-height:29px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}.toolbtn:hover,.smallbtn:hover,.actionbtn:hover{background:#eef5fd;border-color:#94b9da}.toolbtn.primary,.actionbtn.primary{background:#236fb5;border-color:#2065a5;color:#fff;box-shadow:none}.toolbtn.primary:hover,.actionbtn.primary:hover{background:#1a5d9b}.toolbtn:active,.smallbtn:active{background:#e1eaf3}.smallbtn{padding:4px 8px;min-height:27px}.actionbtn{width:100%;text-align:left;padding:6px 10px;margin-top:6px}.toolbtn.slim{padding-left:7px;padding-right:7px}.toolbar .flex{flex:1;min-width:5px}.toolbar-doc{font-weight:600;max-width:230px;overflow:hidden;text-overflow:ellipsis}.statuspill{background:#e9f5e9;border:1px solid #c5e3c6;color:#367144;padding:2px 7px;border-radius:3px;font-size:11px}.muted,.sub{color:var(--sub)}.tiny{font-size:11px;color:var(--sub)}.mono{font-variant-numeric:tabular-nums}
+.workspace{display:grid;grid-template-columns:var(--side) minmax(300px,1fr) 7px minmax(320px,.83fr);grid-template-rows:minmax(0,1fr) var(--details);flex:1;min-height:0;min-width:0;overflow:hidden}.nav{grid-row:1/3;grid-column:1;background:#f7f8fa;border-right:1px solid #cbd0d8;min-height:0;min-width:0;overflow-y:auto}.nav-inner{padding:10px}.side-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;padding:1px 2px;font-weight:600}.sidebar-section{margin-bottom:11px;border:1px solid var(--line);background:white;border-radius:4px;overflow:hidden}.section-toggle{border:0;border-bottom:1px solid var(--line2);background:#eff1f4;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:7px 9px;font-weight:650;min-height:32px}.section-toggle:hover{background:#e8edf3}.section-body{padding:9px}.section-body[hidden]{display:none}.docitem{display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:7px;border:1px solid transparent;background:transparent;border-radius:3px;font-size:12px;overflow:hidden}.docitem span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.docitem.active{background:#dfedff;border:1px solid #b6d3f5;color:#174f87}.docitem:hover{background:#eaf2fc}.sidehint{font-size:11px;color:#758295;margin-top:7px}.rowline{display:flex;align-items:center;gap:6px}.side-select{width:100%;height:29px;border:1px solid #bcc5cf;background:white;border-radius:3px;padding:2px 4px}.taskline{display:flex;gap:7px;align-items:center;padding:5px 3px;font-size:12px}.taskline .dot{color:#31925a}.navcollapsed .workspace{--side:44px}.navcollapsed .nav-inner{padding:7px 4px}.navcollapsed .sidebar-section,.navcollapsed .side-top strong{display:none}.navcollapsed .side-top{justify-content:center}
+.pdf-area{grid-column:2;grid-row:1;min-width:0;min-height:0;background:#dedfe2;display:flex;flex-direction:column}.pane-head{background:#fff;border-bottom:1px solid var(--line);min-height:42px;padding:6px 10px;display:flex;align-items:center;gap:7px;flex:none}.pane-head strong{white-space:nowrap}.pane-head .fill{flex:1;min-width:2px}.pageinput{width:43px;padding:4px 2px;border:1px solid #bac4d0;border-radius:3px;text-align:center;background:white;min-height:27px}.zoominput{min-width:70px;background:white;border:1px solid #bac4d0;border-radius:3px;padding:4px;min-height:27px}.page-host{overflow:auto;flex:1;min-height:0;padding:17px;display:flex;align-items:flex-start;justify-content:center}.paper{width:570px;min-height:735px;flex:none;background:white;box-shadow:0 1px 8px rgba(0,0,0,.19);padding:52px 53px 30px;position:relative;border:1px solid #d4d6d8;transform-origin:top center;color:#222}.paper h1{text-align:center;font-size:21px;font-weight:650;letter-spacing:.08em;margin:10px 0 28px}.paper p{font-family:"SimSun","Microsoft YaHei UI",serif;font-size:15px;line-height:2.25;margin:12px 0}.paper .paper-tail{font-size:11px;color:#9aa1aa;text-align:center;margin-top:110px}.paper .placeholder{background:#f2f3f4;height:8px;border-radius:4px;margin-top:17px}.paper .placeholder.narrow{width:73%}.focus-line{background:#fff2bd;outline:2px solid #ddba4c;outline-offset:3px;scroll-margin:35px}.focus-line.pulse{background:#ffe28e;box-shadow:0 0 0 5px rgba(241,183,49,.17)}.paper .page-tag{color:#788592;font-size:11px;border-bottom:1px solid #ddd;padding-bottom:12px;margin-bottom:16px}.splitter{grid-column:3;grid-row:1;background:#d0d3d9;border-left:1px solid #f5f5f5;border-right:1px solid #c8cbd2;cursor:col-resize;position:relative}.splitter:after{content:'⋮';position:absolute;left:0;top:45%;width:100%;color:#7e8897;text-align:center;font-size:18px}
+.right{grid-column:4;grid-row:1;background:#fff;min-width:0;min-height:0;display:flex;flex-direction:column}.right-top{border-bottom:1px solid var(--line);background:#fff;flex:none}.tabrow{display:flex;gap:0;padding:8px 10px 0 10px;border-bottom:1px solid #cbd2dc}.tab{background:#f3f4f6;border:1px solid #ccd1d8;border-bottom:0;min-height:31px;padding:6px 13px;margin:0 3px -1px 0;border-radius:4px 4px 0 0;font-weight:500;color:#4c5969}.tab:hover{background:#e8eef5}.tab.active{background:#fff;color:#1f66ab;border-color:#b9c4d0;border-bottom:1px solid #fff;font-weight:700}.right-title{display:flex;align-items:center;justify-content:space-between;padding:9px 14px 7px}.right-title strong{font-size:13px}.right-scroll{min-height:0;flex:1;overflow:auto;padding:12px 14px 17px}.view{display:none}.view.active{display:block}.infobar{background:#edf5ff;border-left:3px solid #79a7cf;padding:8px 10px;font-size:12px;color:#46627d;margin-bottom:12px}.groupbox{border:1px solid #d1d6dd;border-radius:4px;background:#fff;padding:11px 12px 9px;margin-bottom:13px;position:relative}.groupbox h3{font-size:13px;margin:-11px -12px 8px;padding:8px 11px;border-bottom:1px solid #e3e6ea;background:#f8f9fa;font-weight:650}.groupbox .groupmeta{float:right;color:#7c8795;font-size:11px;font-weight:400}.fieldrow{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;border-bottom:1px solid #eef0f2;padding:6px 0}.fieldrow:last-child{border-bottom:0}.fieldrow .label{color:#657388}.fieldrow .val{font-weight:550;overflow-wrap:anywhere}.link{color:#246ba8;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0 2px;font-size:12px;white-space:nowrap}.link:hover{color:#12497d}.link .icon{font-weight:800}.warn{color:#ac7b20}.paragraph{font-size:12.5px;line-height:1.85}.paragraph b{font-weight:700}details summary{cursor:pointer;color:#35475e}.askbox{display:flex;flex-direction:column;gap:8px}.askbox textarea{width:100%;min-height:72px;border:1px solid #bfc8d2;border-radius:3px;padding:8px 9px;resize:vertical;background:white}.ask-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}.chatlog{display:flex;flex-direction:column;gap:9px;min-height:120px;margin-bottom:14px}.userbubble{align-self:flex-end;background:#eaf2fc;border:1px solid #d3e3fa;border-radius:4px;padding:9px 11px;max-width:92%;font-size:12.5px}.answerbox{border:1px solid #cfd6dd;background:#fff;border-radius:4px;padding:11px;line-height:1.85;font-size:12.5px}.answerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eceef2;padding-bottom:6px;margin-bottom:7px}.ocrrow{display:flex;justify-content:space-between;gap:9px;align-items:center;border-bottom:1px solid #e9edf1;padding:9px 4px;cursor:pointer}.ocrrow:hover,.ocrrow:focus-visible{background:#eaf3ff}.ocrrow .locate{visibility:hidden;flex:none;color:#256bac;font-size:12px}.ocrrow:hover .locate,.ocrrow:focus-visible .locate,.ocrrow:focus-within .locate{visibility:visible}.ocrrow .content{font-size:12.5px;line-height:1.6}.empty-state{padding:28px 16px;text-align:center;border:1px dashed #cbd4df;background:#f8fafc;color:#68778a;line-height:1.9;margin-top:14px}.alt-doc .demo-content{display:none}.alt-doc .empty-state{display:block}.empty-state{display:none}.ocrinfo{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.drawer{grid-column:2/5;grid-row:2;min-height:0;background:#fff;border-top:1px solid #b9c1cc;display:flex;flex-direction:column}.drawer-handle{height:7px;flex:none;background:#d6dae1;cursor:row-resize;border-top:1px solid #f9fafb}.drawer-handle:hover{background:#b6c9df}.drawer-head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex:none;padding:6px 10px;border-bottom:1px solid #e0e4e9;min-height:34px}.detailtabs{display:flex;align-items:center;gap:2px;min-width:0}.detailtab{border:1px solid transparent;padding:4px 12px;border-radius:3px;background:transparent;font-size:12px;color:#586575}.detailtab.active{background:#eaf2fd;border-color:#b9d4f0;color:#1e619f;font-weight:650}.detailtab:hover{background:#f1f5f9}.drawer-body{flex:1;min-height:0;overflow:auto;padding:12px 15px}.detailview{display:none;font-size:12.5px;line-height:1.8}.detailview.active{display:block}.detailview pre{white-space:pre-wrap;margin:0;word-break:break-word;font:12px/1.6 Consolas,"Microsoft YaHei UI",monospace}.hide-drawer .workspace{--details:35px}.hide-drawer .drawer-handle,.hide-drawer .drawer-body{display:none}.hide-drawer .drawer-head{border-bottom:0}.statusbar{height:25px;flex:0 0 25px;border-top:1px solid #cbd0d8;background:#f8f9fa;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;font-size:11px;color:#667587;white-space:nowrap}.statusbar .rightstatus{display:flex;gap:13px}.toast{position:fixed;z-index:20;right:22px;bottom:35px;background:#273b51;color:white;padding:9px 14px;border-radius:4px;box-shadow:0 6px 22px #0002;opacity:0;pointer-events:none;transition:opacity .15s}.toast.show{opacity:1}
+@media(max-width:1120px){.toolbar .hint,.statusbar .rightstatus span:last-child,.pdf-area .pane-head .pdf-label{display:none}.workspace{grid-template-columns:188px minmax(260px,1fr) 7px minmax(270px,.9fr)}.nav-inner{padding:7px}.right-scroll{padding:9px}.tab{padding:6px 9px}.toolbar{gap:5px}}
+@media(max-width:850px){.nav{display:none}.workspace{grid-template-columns:minmax(260px,1fr) 7px minmax(260px,1fr)}.pdf-area{grid-column:1}.splitter{grid-column:2}.right{grid-column:3}.drawer{grid-column:1/4}.toolbar-doc{max-width:120px}.hide-at-small{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="titlebar">
+    <div class="titlebrand"><span class="logo">OA</span><span>OCR Agent 合同智能处理系统 — 工作台布局原型</span></div>
+    <div class="windowbuttons" aria-hidden="true"><span>─</span><span>□</span><span>×</span></div>
+  </header>
+  <div class="toolbar">
+    <button class="toolbtn" onclick="notify('界面原型：文件导入需在 PySide6 中接入')">＋ 导入 PDF</button>
+    <button class="toolbtn" onclick="notify('界面原型：解析由实际 Worker 执行')">▶ 开始解析</button>
+    <button class="toolbtn" onclick="activate('summary')">▤ 合同分析</button>
+    <span class="divider"></span>
+    <button class="toolbtn primary" onclick="activate('qa');$('ask').focus()">✦ 智能问答</button>
+    <div class="flex"></div>
+    <span class="muted hint">当前文档</span><span class="toolbar-doc" id="docLabel">示例采购合同.pdf</span><span class="statuspill" id="parsePill">✓ 已解析</span>
+  </div>
+  <div class="workspace" id="workspace">
+    <aside class="nav"><div class="nav-inner">
+      <div class="side-top"><strong>工作区</strong><button id="navToggle" class="smallbtn" title="收起/展开侧栏" onclick="toggleNav()">☰</button></div>
+      <section class="sidebar-section"><button class="section-toggle" onclick="toggleSection(this)"><span>▣ 文档</span><span>▾</span></button><div class="section-body">
+        <button class="docitem active" onclick="selectDocument(this,'示例采购合同.pdf')"><span>📄</span><span>示例采购合同.pdf</span></button>
+        <button class="docitem" onclick="selectDocument(this,'另一份合同.pdf')"><span>📄</span><span>另一份合同.pdf</span></button>
+        <button class="actionbtn" onclick="notify('原型演示，不执行真实导入')">＋ 导入文档…</button>
+      </div></section>
+      <section class="sidebar-section"><button class="section-toggle" onclick="toggleSection(this)"><span>⚙ 操作</span><span>▾</span></button><div class="section-body">
+        <div class="tiny" style="margin-bottom:4px">解析引擎</div><select class="side-select" aria-label="解析引擎"><option>自动选择</option><option>PyMuPDF（原生文字）</option><option>本地 OCR（演示）</option><option>云端 OCR（需授权）</option></select>
+        <button class="actionbtn" onclick="notify('原型演示，不执行真实解析')">开始解析</button>
+        <button class="actionbtn" onclick="activate('summary')">开始合同分析</button>
+        <button class="actionbtn" onclick="activate('qa');$('ask').focus()">运行 Agent / 提问</button>
+      </div></section>
+      <section class="sidebar-section"><button class="section-toggle" onclick="toggleSection(this)"><span>◷ 任务</span><span>▾</span></button><div class="section-body">
+        <div class="taskline"><span class="dot">●</span> 文档解析 <span class="tiny">已完成</span></div>
+        <div class="taskline"><span class="dot">●</span> 合同分析 <span class="tiny">已完成</span></div>
+        <div class="taskline"><span style="color:#9ea7b2">○</span> Agent 问答 <span class="tiny">未运行</span></div>
+        <button class="actionbtn" onclick="notify('示意：实际应用中可取消正在运行的任务')">取消所选任务</button>
+      </div></section>
+    </div></aside>
+    <main class="pdf-area" aria-label="PDF 原文阅读区">
+      <div class="pane-head">
+        <strong class="pdf-label">PDF 原文</strong><span class="fill"></span>
+        <button class="smallbtn" aria-label="上一页" onclick="jump(-1)">◀</button>
+        <input id="pageNo" class="pageinput mono" value="1" aria-label="当前页码" onchange="setPage(+this.value)" />
+        <span class="muted mono">/ 24</span>
+        <button class="smallbtn" aria-label="下一页" onclick="jump(1)">▶</button>
+        <span style="width:1px;height:21px;background:var(--line);margin:0 2px"></span>
+        <button class="smallbtn" title="缩小" onclick="changeZoom(-10)">−</button>
+        <select id="zoom" class="zoominput mono" onchange="setZoom(this.value)" aria-label="PDF 缩放比例"><option value="fit" selected>适合整页</option><option value="width">适合宽度</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option></select>
+        <button class="smallbtn" title="放大" onclick="changeZoom(10)">＋</button>
+      </div>
+      <div class="page-host" id="pageHost"><article class="paper" id="paper"><div id="paperContent"></div></article></div>
+    </main>
+    <div class="splitter" id="splitter" title="拖动调整 PDF 与右侧面板宽度"></div>
+    <section class="right" aria-label="分析与问答工作区">
+      <div class="right-top"><div class="tabrow" role="tablist">
+        <button class="tab active" data-view="summary" role="tab" aria-selected="true" onclick="activate('summary')">合同分析</button>
+        <button class="tab" data-view="qa" role="tab" aria-selected="false" onclick="activate('qa')">智能问答</button>
+        <button class="tab" data-view="ocr" role="tab" aria-selected="false" onclick="activate('ocr')">识别结果</button>
+      </div><div class="right-title"><strong id="viewTitle">合同分析结果</strong><span class="tiny">与左侧原文同步</span></div></div>
+      <div class="right-scroll">
+        <div class="view active" id="summary"><div class="empty-state">另一份合同尚未加载示例分析结果。<br>实际软件应按文档恢复它自己的分析版本和证据。</div><div class="demo-content">
+          <div class="infobar">点击蓝色证据链接，左侧 PDF 直接定位；分析结果不会被切走。</div>
+          <div class="groupbox"><h3>合同基本信息 <span class="groupmeta">示例数据</span></h3>
+            <div class="fieldrow"><span class="label">合同名称</span><span class="val">采购合同</span></div>
+            <div class="fieldrow"><span class="label">甲方</span><span class="val">某某科技有限公司 <button class="link" onclick="locate('parties',1)">⌖ 原文</button></span></div>
+            <div class="fieldrow"><span class="label">乙方</span><span class="val">某某设备有限公司 <button class="link" onclick="locate('parties',1)">⌖ 原文</button></span></div>
+            <div class="fieldrow"><span class="label">合同价款</span><span class="val">人民币 120,000 元 <button class="link" onclick="locate('price',1)">⌖ 原文</button></span></div>
+            <div class="fieldrow"><span class="label">生效日期</span><span class="val warn">未找到明确约定</span></div>
+          </div>
+          <div class="groupbox"><h3>付款安排 <span class="groupmeta">1 个示例期次</span></h3>
+            <div class="paragraph"><b>尾款：</b>验收合格后 10 个工作日内支付；金额以双方确认的结算单为准。 <button class="link" onclick="locate('payment',12)">⌖ 查看原文</button></div>
+          </div>
+          <div class="groupbox"><h3>重要条款</h3><details><summary>违约责任与付款条件</summary><div class="paragraph" style="padding-top:8px">具体责任需结合条款核对，不应推断不存在的比例。 <button class="link" onclick="locate('liability',19)">⌖ 原文</button></div></details></div>
+        </div>
+        </div><div class="view" id="qa">
+          <div class="infobar">Agent 答案始终留在这里；点击证据只改变左侧 PDF 的页码与高亮。</div>
+          <div class="chatlog" id="chatLog">
+            <div class="userbubble">尾款什么时候支付？需要满足什么条件？</div>
+            <div class="answerbox"><div class="answerhead"><b>Agent 回答</b><span class="tiny">演示回答 · 已附证据</span></div>根据示例条款，尾款在验收合格后 10 个工作日内支付，具体金额需以双方确认的结算单为准。 <button class="link" onclick="locate('payment',12)">⌖ 查看原文</button><div class="tiny" style="margin-top:8px">示例结论，仅演示结果区和证据交互，并非真实模型分析。</div></div>
+          </div>
+          <div class="groupbox"><h3>向当前合同提问</h3><div class="askbox"><textarea id="ask" placeholder="输入合同相关问题，例如：逾期付款有什么责任？"></textarea><div class="ask-footer"><span class="tiny">当前文档：<span id="qaDoc">示例采购合同.pdf</span></span><button class="toolbtn primary" onclick="askDemo()">运行 Agent（演示）</button></div></div></div>
+        </div>
+        <div class="view" id="ocr"><div class="empty-state">另一份合同尚未加载示例 OCR 结果。</div><div class="demo-content">
+          <div class="infobar">按页查看识别文本。点击文本行即可定位；只有悬停时显示定位提示。</div>
+          <div class="ocrinfo"><strong>识别文本</strong><span class="tiny">共 24 页（示例）</span></div>
+          <div class="ocrrow" role="button" tabindex="0" onclick="locate('parties',1)" onkeydown="enterLocate(event,'parties',1)"><div class="content">第 1 页 · 甲方（采购方）：某某科技有限公司；乙方（供货方）：某某设备有限公司</div><span class="locate">⌖ 定位</span></div>
+          <div class="ocrrow" role="button" tabindex="0" onclick="locate('price',1)" onkeydown="enterLocate(event,'price',1)"><div class="content">第 1 页 · 本合同总价款为人民币 120,000 元</div><span class="locate">⌖ 定位</span></div>
+          <div class="ocrrow" role="button" tabindex="0" onclick="locate('payment',12)" onkeydown="enterLocate(event,'payment',12)"><div class="content">第 12 页 · 验收合格后 10 个工作日内支付尾款</div><span class="locate">⌖ 定位</span></div>
+          <div class="ocrrow" role="button" tabindex="0" onclick="locate('liability',19)" onkeydown="enterLocate(event,'liability',19)"><div class="content">第 19 页 · 第八条 违约责任：逾期支付应承担约定责任</div><span class="locate">⌖ 定位</span></div>
+        </div></div>
+      </div>
+    </section>
+    <footer class="drawer" id="drawer"><div class="drawer-handle" id="drawerHandle" title="拖动调整高度"></div><div class="drawer-head">
+      <div class="detailtabs"><button class="detailtab active" data-detail="parse" onclick="setDetail('parse')">解析摘要</button><button class="detailtab" data-detail="tasks" onclick="setDetail('tasks')">执行记录</button><button class="detailtab" data-detail="advanced" onclick="setDetail('advanced')">高级详情</button></div>
+      <button id="drawerToggle" class="smallbtn" onclick="toggleDrawer()">收起 ▾</button>
+    </div><div class="drawer-body">
+      <div class="detailview active" id="detail-parse"><b>解析摘要</b><div>文档：示例采购合同.pdf　　页数：24 页　　有效文本页：24 页　　解析状态：已完成</div><div class="muted">这里展示实际 PySide6 版本中的解析质量、OCR 来源和页码信息。底部区域可拖动加高，内容可独立滚动。</div></div>
+      <div class="detailview" id="detail-tasks"><b>任务与执行记录</b><pre>10:21:04  文档导入完成
+10:21:07  解析任务已完成
+10:21:12  合同分析已完成
+--        Agent 暂未执行（演示数据）</pre></div>
+      <div class="detailview" id="detail-advanced"><b>高级详情</b><pre>Document IR: 结构化文档已就绪
+ParseRun: 仅展示示例，不代表真实任务 ID
+Evidence: 使用 node_id + 页面 + 原文引文定位
+LLM / Tokens: 本原型不产生任何模型调用
+操作提示：拖动底部分隔线扩展此区域，无需将日志挤在一行。</pre></div>
+    </div></footer>
+  </div>
+  <div class="statusbar"><span id="statusText">就绪 · 单工作台布局演示（非真实 OCR/PDF/LLM）</span><div class="rightstatus"><span>本地 API：示意</span><span>文档 1 / 2</span><span>PySide6 / Qt 风格视觉参考</span></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);let toastTimer;let currentDoc='示例采购合同.pdf';let currentPage=1;let zoomMode='fit';let zoomValue=100;let pulseTimer;
+const pageHTML={
+  1:`<div class="page-tag">示例采购合同 · 第 1 页 / 24</div><h1>采 购 合 同</h1><p id="parties">甲方（采购方）：某某科技有限公司<br>乙方（供货方）：某某设备有限公司</p><p>双方在平等自愿基础上，就设备采购事项签订如下合同。</p><p id="price">第三条 合同价款：本合同总价款为人民币 120,000 元。</p><p>第四条 付款安排详见本合同第 12 页相关条款。</p><div class="placeholder"></div><div class="placeholder narrow"></div><div class="placeholder"></div>`,
+  12:`<div class="page-tag">示例采购合同 · 第 12 页 / 24</div><h1>付款与结算</h1><p>第四条 付款安排</p><p id="payment">甲方应在设备验收合格后 10 个工作日内支付尾款，具体金额以双方确认的结算单为准。</p><p>付款凭证和验收记录应当按合同约定保存。</p><div class="placeholder"></div><div class="placeholder narrow"></div>`,
+  19:`<div class="page-tag">示例采购合同 · 第 19 页 / 24</div><h1>违 约 责 任</h1><p>第八条 违约责任</p><p id="liability">如发生逾期支付，责任承担方式以双方合同约定为准；本示例没有给出明确违约金比例。</p><p>双方应及时沟通并核实有关事实与凭证。</p><div class="placeholder"></div><div class="placeholder narrow"></div>`
+};
+function notify(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+function activate(view){document.querySelectorAll('[data-view]').forEach(el=>{const yes=el.dataset.view===view;el.classList.toggle('active',yes);el.setAttribute('aria-selected',String(yes))});document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===view));$('viewTitle').textContent=({summary:'合同分析结果',qa:'智能问答',ocr:'OCR 识别结果'})[view]}
+function toggleSection(btn){const body=btn.nextElementSibling;body.hidden=!body.hidden;btn.lastElementChild.textContent=body.hidden?'▸':'▾'}
+function toggleNav(){document.body.classList.toggle('navcollapsed');$('navToggle').textContent=document.body.classList.contains('navcollapsed')?'»':'☰'}
+function toggleDrawer(){document.body.classList.toggle('hide-drawer');$('drawerToggle').textContent=document.body.classList.contains('hide-drawer')?'展开 ▴':'收起 ▾'}
+function setDetail(name){document.querySelectorAll('[data-detail]').forEach(b=>b.classList.toggle('active',b.dataset.detail===name));document.querySelectorAll('.detailview').forEach(v=>v.classList.toggle('active',v.id==='detail-'+name));if(document.body.classList.contains('hide-drawer'))toggleDrawer()}
+function selectDocument(btn,name){document.querySelectorAll('.docitem').forEach(el=>el.classList.remove('active'));btn.classList.add('active');currentDoc=name;const isOther=name!=='示例采购合同.pdf';$('summary').classList.toggle('alt-doc',isOther);$('ocr').classList.toggle('alt-doc',isOther);$('docLabel').textContent=name;$('qaDoc').textContent=name;$('chatLog').innerHTML='<div class="answerbox">当前已切换到 '+name.replaceAll('<','&lt;').replaceAll('>','&gt;')+'。演示原型已清除上一份文档的问答记录。</div>';setPage(1);notify('切换文档后，问答区已清空；实际产品应恢复该文档对应的历史结果')}
+function renderPage(){let html=currentDoc!=='示例采购合同.pdf'?`<div class="page-tag">${currentDoc} · 第 ${currentPage} 页（演示）</div><h1>文档内容未载入</h1><p>本原型没有另一份合同的真实内容；此处不沿用上一份合同的示例原文。</p>`:pageHTML[currentPage]||`<div class="page-tag">示例采购合同 · 第 ${currentPage} 页 / 24</div><h1>合同正文（示意）</h1><p>本页只用于展示阅读、翻页和区域调整；不包含真实 OCR 结果。</p><div class="placeholder"></div><div class="placeholder narrow"></div><div class="placeholder"></div>`;$('paperContent').innerHTML=html;$('pageNo').value=currentPage;$('statusText').textContent=`第 ${currentPage} / 24 页 · 仅演示 PDF 阅读与证据联动（非真实合同内容）`}
+function setPage(n){const p=Number.isFinite(+n)?Math.round(+n):1;currentPage=Math.max(1,Math.min(24,p||1));renderPage();$('pageHost').scrollTop=0}
+function jump(delta){setPage(currentPage+delta)}
+function locate(id,page){if(currentDoc!=='示例采购合同.pdf'){notify('当前文档没有对应的示例证据，原型不会跨文档定位');return}setPage(page);const node=$(id);if(!node){notify('演示数据未设置该证据位置');return}node.classList.add('focus-line','pulse');node.scrollIntoView({behavior:'smooth',block:'center'});clearTimeout(pulseTimer);pulseTimer=setTimeout(()=>node.classList.remove('pulse'),1800);notify(`已在左侧 PDF 中定位：第 ${page} 页（示意）`)}
+function enterLocate(event,id,page){if(event.key==='Enter'||event.key===' '){event.preventDefault();locate(id,page)}}
+function askDemo(){const ask=$('ask');const text=ask.value.trim();if(!text)return notify('请先输入问题');const b=document.createElement('div');b.className='userbubble';b.textContent=text;$('chatLog').appendChild(b);const a=document.createElement('div');a.className='answerbox';a.textContent='这是 PySide6 风格的交互原型，没有接入模型或真实合同。实际运行后，答案与证据将在此区域显示。';$('chatLog').appendChild(a);ask.value='';notify('已添加演示消息，不产生任何云端调用')}
+function fitZoom(mode){const host=$('pageHost'),maxW=host.clientWidth-38,maxH=host.clientHeight-38;if(mode==='width')return Math.min(1.8,Math.max(.42,maxW/570));return Math.min(1.4,Math.max(.4,Math.min(maxW/570,maxH/735)))}
+function setZoom(value){if(value==='fit'||value==='width'){zoomMode=value;zoomValue=Math.round(fitZoom(value)*100)}else{zoomMode='number';zoomValue=Math.max(35,Math.min(170,Number(value)||100))}updateZoom()}
+function updateZoom(){if(zoomMode!=='number')zoomValue=Math.round(fitZoom(zoomMode)*100);$('paper').style.zoom=zoomValue/100;$('zoom').value=zoomMode==='number'?String([50,75,100,125,150].includes(zoomValue)?zoomValue:100):zoomMode;if(zoomMode==='number'&&![50,75,100,125,150].includes(zoomValue)){let custom=$('zoom').querySelector('option[data-custom]');if(!custom){custom=document.createElement('option');custom.dataset.custom='true';$('zoom').appendChild(custom)}custom.value=String(zoomValue);custom.textContent=zoomValue+'%';$('zoom').value=String(zoomValue)}$('pageHost').scrollTop=0}
+function changeZoom(amount){setZoom(String(zoomValue+amount))}
+function setupSplitter(handleId,axis){const handle=$(handleId);handle.addEventListener('pointerdown',event=>{event.preventDefault();handle.setPointerCapture(event.pointerId);const mover=e=>{const work=$('workspace');const r=work.getBoundingClientRect();if(axis==='width'){const nav=document.body.classList.contains('navcollapsed')?44:parseFloat(getComputedStyle(work).gridTemplateColumns)||222;const navWidth=document.querySelector('.nav').getBoundingClientRect().width;const available=r.width-navWidth-7;const pdfWidth=e.clientX-r.left-navWidth;const rightWidth=available-pdfWidth;if(pdfWidth>=300&&rightWidth>=320){work.style.gridTemplateColumns=`var(--side) ${pdfWidth}px 7px minmax(320px,1fr)`;updateZoom()}}else{const h=Math.max(90,Math.min(440,r.bottom-e.clientY));work.style.gridTemplateRows=`minmax(0,1fr) ${h}px`;updateZoom()}};const ended=()=>{handle.removeEventListener('pointermove',mover);handle.removeEventListener('pointerup',ended);handle.removeEventListener('pointercancel',ended)};handle.addEventListener('pointermove',mover);handle.addEventListener('pointerup',ended);handle.addEventListener('pointercancel',ended)})}
+setupSplitter('splitter','width');setupSplitter('drawerHandle','height');
+renderPage();requestAnimationFrame(()=>updateZoom());window.addEventListener('resize',()=>{if(zoomMode!=='number')updateZoom()});
+</script>
+</body>
+</html>

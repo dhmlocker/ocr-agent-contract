@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "SYN-C-001",
+  "kind": "synthetic_contract",
+  "synthetic": true,
+  "language": "zh为主，含英文行",
+  "generator": "scripts/make_synthetic_samples.py",
+  "font": {
+    "name": "synth-cjk",
+    "file": "C:\\Windows\\Fonts\\simhei.ttf"
+  },
+  "scan_render_dpi": 150,
+  "files": {
+    "native": "synthetic_contract_native.pdf",
+    "scanned": "synthetic_contract_scanned.pdf"
+  },
+  "page_count": 2,
+  "pages": [
+    {
+      "index": 0,
+      "full_text": "合成测试合同（SYN-C-001）\n样本性质：本文件为脚本合成的虚构合同，仅供软件测试使用。\nThis synthetic contract is generated for software testing only.\n第一条 合同双方\n甲方（委托方）：星河科技有限公司\n乙方（受托方）：明澈软件开发有限公司\n第二条 合同金额\n本合同总价款为人民币壹拾万元整（￥100,000.00）。\n第三条 签署信息\n签署日期：2026年1月30日\n履行期限：2026年2月1日至2026年6月30日\n第四条 数据与保密\n双方对履行本合同过程中知悉的对方数据负有保密义务。"
+    },
+    {
+      "index": 1,
+      "full_text": "第五条 验收\n乙方完成开发后提交验收，甲方应在五个工作日内完成验收并出具结论。\n验收合格以甲方书面确认为准。\n第六条 付款安排\n6.1 预付款：本合同签订后五个工作日内，甲方向乙方支付合同总价款的30%。\n6.2 尾款：验收合格后十个工作日内，甲方向乙方支付剩余70%的尾款。\n6.3 乙方应在收到每笔款项后三个工作日内开具增值税专用发票。\n第七条 其他\n本合同一式两份，双方各执一份，自签署之日起生效。\nThis agreement is a synthetic sample with mixed Chinese and English text.\n甲方（盖章）：星河科技有限公司\n乙方（盖章）：明澈软件开发有限公司"
+    }
+  ],
+  "expected_fields": {
+    "party_a": "星河科技有限公司",
+    "party_b": "明澈软件开发有限公司",
+    "total_amount_text": "人民币壹拾万元整（￥100,000.00）",
+    "total_amount_numeric": 100000.0,
+    "sign_date": "2026年1月30日",
+    "performance_period": "2026年2月1日至2026年6月30日",
+    "prepayment": {
+      "ratio": "30%",
+      "trigger": "本合同签订后五个工作日内"
+    },
+    "final_payment": {
+      "ratio": "70%",
+      "trigger": "验收合格后十个工作日内",
+      "depends_on_clause": "第五条 验收"
+    }
+  },
+  "qa_samples": [
+    {
+      "question": "尾款何时支付？",
+      "expected_answer_summary": "验收合格后十个工作日内支付剩余70%尾款",
+      "evidence_quote": "6.2 尾款：验收合格后十个工作日内，甲方向乙方支付剩余70%的尾款。",
+      "evidence_page": 1
+    },
+    {
+      "question": "合同双方是谁？",
+      "expected_answer_summary": "甲方星河科技有限公司，乙方明澈软件开发有限公司",
+      "evidence_quote": "甲方（委托方）：星河科技有限公司",
+      "evidence_page": 0
+    },
+    {
+      "question": "合同总价款是多少？",
+      "expected_answer_summary": "人民币壹拾万元整（￥100,000.00）",
+      "evidence_quote": "本合同总价款为人民币壹拾万元整（￥100,000.00）。",
+      "evidence_page": 0
+    },
+    {
+      "question": "预付款什么时候支付？",
+      "expected_answer_summary": "本合同签订后五个工作日内支付30%",
+      "evidence_quote": "6.1 预付款：本合同签订后五个工作日内，甲方向乙方支付合同总价款的30%。",
+      "evidence_page": 1
+    },
+    {
+      "question": "合同签署日期是什么时候？",
+      "expected_answer_summary": "2026年1月30日",
+      "evidence_quote": "签署日期：2026年1月30日",
+      "evidence_page": 0
+    },
+    {
+      "question": "付款需要满足什么条件？",
+      "expected_answer_summary": "尾款支付需要验收合格",
+      "evidence_quote": "验收合格以甲方书面确认为准。",
+      "evidence_page": 1
+    }
+  ],
+  "notes": "虚构合同样本，仅用于开发测试；不含任何真实合同内容。"
+}
